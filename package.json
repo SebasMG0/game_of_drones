@@ -13,13 +13,7 @@
     "lint": "eslint src/**/*.ts",
     "lint:fix": "eslint src/**/*.ts --fix"
   },
-  "keywords": [
-    "game",
-    "api",
-    "typescript",
-    "express",
-    "mongodb"
-  ],
+  "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
