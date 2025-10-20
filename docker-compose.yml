@@ -1,0 +1,54 @@
+services:
+  mongodb:
+    image: mongo
+    container_name: game_of_drones_mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: game_of_drones
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - game_network
+
+  api:
+    build: ./api
+    container_name: game_of_drones_api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/game_of_drones
+    depends_on:
+      - mongodb
+    networks:
+      - game_network
+    volumes:
+      - ./api/src:/app/src
+
+  front:
+    build: ./front
+    container_name: game_of_drones_front
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3000
+      - VITE_WS_URL=ws://localhost:3000
+    depends_on:
+      - api
+    networks:
+      - game_network
+    volumes:
+      - ./front/src:/app/src
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  game_network:
+    driver: bridge
